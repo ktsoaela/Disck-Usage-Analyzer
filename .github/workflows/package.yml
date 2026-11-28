@@ -53,6 +53,9 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install NSIS
+        run: choco install nsis -y
+
       - name: Build the Windows Setup installer
         run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_installer.ps1
         env:
