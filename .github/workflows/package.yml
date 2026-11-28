@@ -30,17 +30,17 @@ jobs:
       - name: Install the studio
         run: npm ci
 
-      - name: Build the Windows package
+      - name: Build the Windows Setup installer
         run: npm run pack
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
-      - name: Upload the 3D studio
+      - name: Upload the 3D studio installer
         uses: actions/upload-artifact@v4
         with:
           name: DiskUsageAnalyzer3D-windows
           path: |
-            web/release/*.exe
+            web/release/*-Setup-*.exe
           if-no-files-found: error
 
   desktop:
@@ -53,16 +53,16 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build the desktop app
-        run: cargo build --release --bin disk-usage-analyzer
+      - name: Build the Windows Setup installer
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_installer.ps1
         env:
           CARGO_BUILD_JOBS: "2"
 
-      - name: Upload the desktop app
+      - name: Upload the desktop installer
         uses: actions/upload-artifact@v4
         with:
           name: DiskUsageAnalyzer-windows
-          path: target/release/disk-usage-analyzer.exe
+          path: release/DiskUsageAnalyzer-Setup-*.exe
           if-no-files-found: error
 
   release:
